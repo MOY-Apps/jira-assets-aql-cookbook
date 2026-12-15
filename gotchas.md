@@ -29,3 +29,15 @@ An attribute that does not exist gives the error `No matching attribute for AQL 
 ## There is no objectCount()
 
 `objectCount(Owner) > 1` is a syntax error. AQL returns objects and does not count or group them. Read the total above the result list, or use a report.
+
+## `==` is case sensitive, `=` is not
+
+`Name == "macbook pro"` returned nothing for an object called "Macbook Pro". `Name = "macbook pro"` ignores case.
+
+## Placeholders work in one field setting and not in the other
+
+An Assets object field has two filters. **Filter issue scope (AQL)** accepts placeholders such as `${customfield_12345}`. Atlassian states that [placeholders cannot be used in **Filter scope (AQL)**](https://support.atlassian.com/assets/docs/use-placeholders-to-replace-information-depending-on-context/).
+
+## JQL with AQL fails above 10,000 objects
+
+`aqlFunction()` [returns an error](https://support.atlassian.com/assets/docs/assets-jql-functions/) when the AQL matches more than 10,000 objects. Name an object type and add a condition.
